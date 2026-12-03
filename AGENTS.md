@@ -49,6 +49,11 @@ run-agent.bat                builds target/vyom-sync-agent.jar if missing, then 
   `requested_at` with `now()` in UTC. Without the pin, the PC's IST zone made
   every "Sync device" request expire immediately (TTL is 120 s). Don't remove
   it, and don't mix the two time conventions.
+- **JVM zone name at login:** Windows gives the JVM `Asia/Calcutta`, and the
+  JDBC driver sends that name when it connects. Newer PostgreSQL builds reject
+  it (`invalid value for parameter "TimeZone"`), so the agent couldn't connect
+  at all. `SyncAgentMain` swaps such old names for current ones
+  (`Asia/Kolkata`) before connecting. Keep that ahead of any connection.
 - **JNA mapping:** `Sbxpc` signatures mirror the vendor's C# sample
   (`SBXPCDLL.cs`). The DLL exports carry a leading `_`, which a FunctionMapper
   adds. The DLLs are 64-bit only, so a 64-bit JDK is required.
