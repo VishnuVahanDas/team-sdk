@@ -52,6 +52,11 @@ run-agent.bat                builds target/vyom-sync-agent.jar if missing, then 
 - **JNA mapping:** `Sbxpc` signatures mirror the vendor's C# sample
   (`SBXPCDLL.cs`). The DLL exports carry a leading `_`, which a FunctionMapper
   adds. The DLLs are 64-bit only, so a 64-bit JDK is required.
+- **Native access:** the jar manifest carries `Enable-Native-Access:
+  ALL-UNNAMED` (set in the shade plugin in `pom.xml`). Without it JDK 24+
+  prints a "restricted method ... com.sun.jna.Native" warning on start, and a
+  future JDK will block JNA from loading the DLLs. It only applies to `java
+  -jar`; running from classes needs `--enable-native-access=ALL-UNNAMED`.
 - The loop must survive errors: record them in the heartbeat and carry on. A
   device that is briefly offline should recover on the next tick.
 

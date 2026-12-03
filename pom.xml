@@ -53,6 +53,11 @@
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <mainClass>org.ajeet.agent.SyncAgentMain</mainClass>
+                                    <manifestEntries>
+                                        <!-- JNA loads the vendor DLLs: allow native access for
+                                             `java -jar` so the JDK prints no restricted-method warning -->
+                                        <Enable-Native-Access>ALL-UNNAMED</Enable-Native-Access>
+                                    </manifestEntries>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                             </transformers>
